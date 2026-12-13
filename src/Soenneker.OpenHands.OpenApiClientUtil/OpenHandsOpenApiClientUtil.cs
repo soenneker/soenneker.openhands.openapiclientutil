@@ -18,9 +18,10 @@ public sealed class OpenHandsOpenApiClientUtil : IOpenHandsOpenApiClientUtil
 
     public OpenHandsOpenApiClientUtil(IOpenHandsOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<OpenHandsOpenApiClient>(async token =>
+        _client = new AsyncSingleton<OpenHandsOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IOpenHandsOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
