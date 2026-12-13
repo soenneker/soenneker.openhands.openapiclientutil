@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.OpenHands.HttpClients" Version="11.0.196" />
+        <PackageReference Include="Soenneker.OpenHands.HttpClients" Version="11.0.197" />
         <PackageReference Include="Soenneker.OpenHands.OpenApiClient" Version="11.0.88" />
     </ItemGroup>
 </Project>
